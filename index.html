@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naruto Fusion Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="Fuse Naruto bloodlines, clan jutsu and god techniques into your own ninja, then see where you rank.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav aria-label="Sections"><a href="#lab">Fusion lab</a><a href="#ranking">Ranking</a><a href="#beasts">Tailed beasts</a><a href="#legends">Legends</a><a href="#otsutsuki">Ōtsutsuki</a></nav>
+<header class="hero">
+  <div><h1>What would your eyes awaken?</h1>
+  <p>Fuse bloodlines, clan jutsu and god techniques into your own ninja, then see who you'd stand beside.</p>
+  <a class="btn dark" href="#lab">Build my ninja</a></div>
+  <button class="eyebtn" id="heroEye" aria-label="Show the next dōjutsu"><canvas width="1000" height="1000"></canvas></button>
+  <div class="eyename" id="eyeName" aria-live="polite"></div>
+</header>
+<main>
+<section class="night" id="lab">
+  <h2>Fusion lab</h2>
+  <p class="intro">Pick your powers yourself, or let fate choose. Stacking everything won't win: each power costs chakra, and overload drags your score down.</p>
+  <div class="lab">
+    <div>
+      <fieldset><legend>You</legend>
+        <label for="nm">Ninja name</label><input class="namein" id="nm" maxlength="18" autocomplete="off" placeholder="Your name">
+        <div id="qs"></div>
+      </fieldset>
+      <fieldset><legend>Dōjutsu</legend><p class="hint">One pair, or a different eye on each side.</p>
+        <div class="seg" id="side"></div><div class="chips" id="c-eye"></div><p class="about" id="a-eye"></p></fieldset>
+      <fieldset><legend>Kekkei genkai</legend><p class="hint">Up to two.</p><div class="chips" id="c-kg"></div><p class="about" id="a-kg"></p></fieldset>
+      <fieldset><legend>Clan jutsu</legend><p class="hint">Up to three.</p><div class="chips" id="c-clan"></div><p class="about" id="a-clan"></p></fieldset>
+      <fieldset><legend>Shinjutsu</legend><p class="hint">Up to two. This shelf holds every god-tier technique, including Kaguya's and Isshiki's, which the series doesn't always label shinjutsu.</p><div class="chips" id="c-shin"></div><p class="about" id="a-shin"></p></fieldset>
+      <fieldset style="margin:0"><legend>Tailed beast</legend><p class="hint">Optional. A partner raises how much chakra you can carry.</p><div class="chips" id="c-beast"></div><p class="about" id="a-beast"></p></fieldset>
+    </div>
+    <div class="cardside" id="mycard">
+      <div class="cardwrap" id="wrap"><canvas id="card" width="720" height="1000" role="img"></canvas>
+        <button class="handle" id="h0" hidden aria-label="Move the eye on the left of the photo. Drag, or use arrow keys."></button><button class="handle" id="h1" hidden aria-label="Move the eye on the right of the photo. Drag, or use arrow keys."></button></div>
+      <div id="photoTools" hidden><label class="size">Eye size <input type="range" id="esize" min="12" max="90" value="34"></label><p class="hint" style="margin:0">Drag the two circles onto your eyes.</p></div>
+      <div class="row"><button class="btn" id="save">Enter the ranking</button><button class="btn ghost" id="fate">Let fate choose</button></div>
+      <div class="row"><label class="btn ghost file"><span id="phl">Add my photo</span><input type="file" id="photo" accept="image/*" aria-label="Add my photo"></label><button class="btn ghost" id="dl">Download card</button></div>
+      <div class="row"><button class="btn ghost" id="nophoto" hidden>Remove photo</button><button class="btn ghost" id="clear">Clear powers</button></div>
+      <p class="about" id="msg" role="status" style="min-height:0">Your photo stays in this browser.</p>
+      <div class="load" id="loadt"></div><div class="meter" id="meter"><i></i></div>
+      <ul class="why" id="why"></ul>
+    </div>
+  </div>
+</section>
+<section id="ranking">
+  <h2>The ranking</h2>
+  <p class="intro">Your ninjas are placed among the legends and the Ōtsutsuki. The canon scores are this site's own judgement at each character's peak, so arguing with them is part of the fun. Pass the device around and enter your friends too.</p>
+  <div class="tabs" id="btabs"></div>
+  <ol class="board" id="board"></ol>
+</section>
+<section class="beasts" id="beasts">
+  <h2>The tailed beasts</h2>
+  <p class="intro">Hagoromo split the Ten-Tails' chakra into nine living beasts. Choose a tail count to meet each one.</p>
+  <div class="dial" id="dial"></div>
+  <div class="beast"><canvas class="fan" id="fan" width="1000" height="800" role="img"></canvas><div id="binfo" aria-live="polite"></div></div>
+</section>
+<section id="legends">
+  <h2>Legendary shinobi</h2>
+  <p class="intro">Borrow anyone's powers as a starting point, then change them in the lab.</p>
+  <label for="find" style="display:block;margin-top:1.6rem;font-weight:700">Find a shinobi</label><input class="search" style="margin-top:.4rem" id="find" type="search" placeholder="Name, title or power">
+  <div class="tabs" id="ltabs"></div><div class="roster" id="roster"></div>
+</section>
+<section class="moon" id="otsutsuki">
+  <h2>The Ōtsutsuki</h2>
+  <p class="intro">Travellers who plant a God Tree, harvest a world's chakra as fruit and move on. One of them stayed, and every shinobi comes from that.</p>
+  <div class="ots"><div><h3>Kaguya's family</h3><div id="ot1"></div></div><div><h3>The rest of the clan</h3><div id="ot2"></div></div></div>
+</section>
+</main>
+<a class="peek" id="peek" href="#mycard"><span id="peekt"></span><span>See my card</span></a>
+<footer><p>An unofficial fan project. Naruto and Boruto belong to Masashi Kishimoto and their publishers. Some entries come from the anime or films and are marked.</p></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
